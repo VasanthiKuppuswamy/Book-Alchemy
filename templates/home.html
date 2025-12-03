@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-box">
+                {% for category, message in messages %}
+                    <p class="flash {{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    <div class="toolbar">
+        <form method="get" action="{{ url_for('home') }}" class="search-form">
+            <input type="text" name="search" placeholder="Search books or authors..." value="{{ search_query }}">
+            <button type="submit">Search</button>
+            {% if search_query %}
+                <a href="{{ url_for('home') }}" class="clear-link">Clear</a>
+            {% endif %}
+        </form>
+        <div class="sort-links">
+            <span>Sort by:</span>
+            <a href="{{ url_for('home', sort_by='title') }}">Title</a>
+            <a href="{{ url_for('home', sort_by='author') }}">Author</a>
+        </div>
+    </div>
+{% if search_query and not books %}
+        <p class="no-result">No books found matching "{{ search_query }}".</p>
+    {% else %}
+        <div class="book-list">
+        {% for book in books %}
+            <div class="book-card">
+                <a href="{{ url_for('delete_book', book_id=book.id) }}" class="delete-btn">
+                    Delete
+                </a>
+                <img src="{{ book.cover_url }}" alt="{{ book.title }}">
+                <div class="book-info">
+                    <h3>{{ book.title }}</h3>
+                    <p class="author">{{ book.author.name }}</p>
+                    <p>ISBN: {{ book.isbn }}</p>
+                    <p>Year: {{ book.publication_year }}</p>
+                </div>
+            </div>
+        {% else %}
+            <p class="no-result">No books found in the library.</p>
+        {% endfor %}
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

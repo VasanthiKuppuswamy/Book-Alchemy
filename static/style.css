@@ -1,0 +1,179 @@
+{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+.container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 10px;
+}
+
+/* Flash messages /
+.flash-box {
+    margin-bottom: 20px;
+}
+
+.flash {
+    padding: 10px 12px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.flash.success {
+    background: #e5f9ed;
+    color: #237d3b;
+}
+
+.flash.error {
+    background: #fde8e8;
+    color: #9b1c1c;
+}
+
+/ Toolbar /
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+}
+
+/ Search /
+.search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-form input {
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    width: 220px;
+}
+
+.search-form button {
+    padding: 8px 14px;
+    background: #4f46e5;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: #4338ca;
+}
+
+.clear-link {
+    text-decoration: none;
+    color: gray;
+    font-size: 0.9em;
+}
+
+/ Sorting */
+.sort-links span {
+    margin-right: 8px;
+    font-weight: bold;
+}
+.sort-links a {
+    margin-right: 8px;
+    text-decoration: none;
+    color: #4f46e5;
+}
+
+.sort-links a:hover {
+    text-decoration: underline;
+}
+
+/* Books /
+.book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.book-card {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 15px;
+    background: white;
+    padding: 14px;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    align-items: center;
+}
+
+.book-card img {
+    width: 90px;
+    height: auto;
+    border-radius: 4px;
+}
+
+/ Book info /
+.book-info h3 {
+    margin-bottom: 5px;
+}
+
+.author {
+    font-weight: bold;
+    color: #555;
+}
+
+/ Delete Button /
+.delete-btn {
+    background-color: #ef4444;
+    color: white;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 0.85em;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+}
+
+/ Empty states /
+.no-result {
+    margin-top: 20px;
+    font-style: italic;
+    color: gray;
+}
+
+/ Responsive */
+@media (max-width: 600px) {
+    .book-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .book-card img {
+        margin: auto;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-form {
+        width: 100%;
+    }
+
+    .search-form input {
+        flex-grow: 1;
+    }
+}
+﻿
